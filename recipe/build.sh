@@ -19,6 +19,11 @@ else
       export TORCH_CUDA_ARCH_LIST="5.0;6.0;6.1;7.0;7.5;8.0;8.6;8.9;9.0+PTX"
       # $CUDA_HOME not set in CUDA 12.0. Using $PREFIX
       export CUDA_TOOLKIT_ROOT_DIR="${PREFIX}"
+  elif [[ ${cuda_compiler_version} == 13.* ]]; then
+      # Match the conda-forge PyTorch linux-64 targets. CUDA 13 no longer
+      # compiles for Maxwell, Pascal, or Volta (compute capability < 7.5).
+      export TORCH_CUDA_ARCH_LIST="7.5;8.0;8.6;9.0;10.0;11.0;12.0+PTX"
+      export CUDA_TOOLKIT_ROOT_DIR="${PREFIX}"
   else
       echo "unsupported cuda version. edit build.sh"
       exit 1
