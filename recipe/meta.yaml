@@ -77,6 +77,9 @@ test:
   requires:
     - opencv
   commands:
+    # Check what was compiled, even on a runner without a GPU.
+    - python -c "from detectron2 import _C; assert _C.has_cuda()"      # [cuda_compiler_version != "None"]
+    - python -c "from detectron2 import _C; assert not _C.has_cuda()"  # [cuda_compiler_version == "None"]
     # Run a basic set of tests to check for version compatability.
     # Sadly not all of them run in our limited CI infrastructure.
     # Skip older pytorch versions which aren't fully compatible with torchvision.
